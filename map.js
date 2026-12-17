@@ -356,13 +356,13 @@ function renderCard(p) {
         <div><dt>${icon('wc')}${tr('m_wc')}</dt><dd>${wc.f.name}, ${tr('m_approx', { m: wcM })}</dd></div>
       </dl>
       <div class="m-prices">
-        <div><span>${tr('m_low')}</span><strong>${fmtEur(31.51)}</strong><em>${tr('m_per')}</em></div>
-        <div><span>${tr('m_high')}</span><strong>${fmtEur(48.40)}</strong><em>${tr('m_per')}</em></div>
+        <div><span>${tr('m_low')}</span><strong data-rate="low">${fmtEur(31.51)}</strong><em data-per>${tr('m_per', { n: 2 })}</em></div>
+        <div><span>${tr('m_high')}</span><strong data-rate="high">${fmtEur(48.40)}</strong><em data-per>${tr('m_per', { n: 2 })}</em></div>
       </div>
       <p class="m-note">${tr('m_note')}</p>`
       : `<p class="m-note m-warn">${g.note}</p>
       <dl class="m-facts"><div><dt>${icon('wc')}${tr('m_wc')}</dt><dd>${wc.f.name}, ${tr('m_approx', { m: wcM })}</dd></div></dl>`}
-      <form class="m-book" novalidate>
+      <form class="m-book" id="m-book-form" novalidate>
         <div class="m-book__dates">
           <label><span>${tr('f_in')}</span><input type="date" name="in" min="${[isoDay(), window.ridauraOpen || ''].sort().pop()}" value="${bk.in}"></label>
           <label><span>${tr('f_out')}</span><input type="date" name="out" min="${bk.in || isoDay()}" value="${bk.out}"></label>
@@ -381,9 +381,12 @@ function renderCard(p) {
           <p class="m-est__total"><strong></strong></p>
           <p class="m-est__note"></p>
         </div>
-        <button class="m-cta" type="submit">${tr('m_book_this')}</button>
       </form>
       <p class="m-foot">${tr('m_count', { n: same })}</p>
+    </div>
+    <div class="m-go${g.pitch ? '' : ' m-go--plain'}">
+      <p class="m-go__sum" aria-live="polite"><span class="m-go__k"></span><strong></strong><span class="m-go__v"></span></p>
+      <button class="m-cta" type="submit" form="m-book-form">${tr('m_book_this')}</button>
     </div>`;
   card.querySelector('[data-shot="aerial"]').prepend(aerialOf(p));
   card.querySelectorAll('.m-swap').forEach(b => b.addEventListener('click', () => swapShots(b.closest('.m-shot'))));
@@ -404,6 +407,17 @@ function renderCard(p) {
     est.querySelector('.m-est__lines').innerHTML = (q.lines || []).map(l => `<li><span>${l.label}</span><span>${l.value}</span></li>`).join('');
     est.querySelector('.m-est__total strong').textContent = q.total;
     est.querySelector('.m-est__note').textContent = q.total ? q.note : q.detail;
+    // the price bar under the card: the total once both dates are in, else the nightly rate for this party
+    const go = card.querySelector('.m-go'), r = window.ridauraNightly?.(bk.people, bk.car);
+    if (type === 'pitch' && r) {
+      card.querySelectorAll('[data-rate]').forEach(e => { e.textContent = r[e.dataset.rate]; });
+      card.querySelectorAll('[data-per]').forEach(e => { e.textContent = bk.people === 1 ? tr('m_per1') : tr('m_per', { n: bk.people }); });
+      const n = q.total ? Math.round((new Date(bk.out + 'T12:00') - new Date(bk.in + 'T12:00')) / 864e5) : 0;
+      go.querySelector('.m-go__k').textContent = q.total ? tr('p_total') : tr('m_go_from');
+      go.querySelector('strong').textContent = q.total || r.low;
+      go.querySelector('.m-go__v').textContent = q.total ? (n === 1 ? tr('m_go_night1') : tr('m_go_nights', { n })) : tr('m_go_night');
+      go.classList.toggle('has-total', !!q.total);
+    }
   };
   enhanceDates(bf);
   bf.addEventListener('input', sync);

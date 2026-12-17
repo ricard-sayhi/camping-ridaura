@@ -130,6 +130,11 @@ function quote(inV, outV, peopleV, type, car = false) {
     note: `${people < 2 ? t('one') + ' ' : ''}${t('p_tax')}` };
 }
 window.ridauraQuote = quote;
+// nightly rate for a party size, low and high season, extra car included: for the map card
+window.ridauraNightly = (peopleV, car = false) => {
+  const i = Math.max(0, Math.min(6, +peopleV || 1) - 2), c = car ? RATES.car : 0;
+  return { low: fmt(RATES.low[i] + c), high: fmt(RATES.high[i] + c), lowN: RATES.low[i] + c };
+};
 function calc() {
   if (!calcForm) return;
   const f = calcForm.elements, q = quote(f.in.value, f.out.value, f.people.value, f.type.value, f.car.checked);

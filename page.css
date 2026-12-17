@@ -340,7 +340,22 @@ kbd { display: inline-block; min-width: 22px; padding: 0 var(--space-2xs); margi
 @media (max-width: 52rem) {
   .m-top { flex-wrap: wrap; }
   .m-find select { width: 160px; }
-  .m-card { top: auto; left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); width: auto; max-height: 64%; }
+  .m-card { top: auto; left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); width: auto; max-height: min(50%, 460px); border-radius: 16px; }
+  /* phones: a short photo strip, thumbnails side by side, so the sheet leaves the map in view */
+  .m-card__media { aspect-ratio: auto; height: clamp(80px, 13svh, 112px); }
+  .m-shot:not([data-slot="0"]) { --s: .3; border-radius: 28px; box-shadow: 0 0 0 6px var(--color-paper), 0 12px 30px color-mix(in oklab, var(--color-photo-scrim) 40%, transparent); }
+  .m-shot[data-slot="1"] { --tx: calc(-1 * var(--space-xs)); --ty: calc(-1 * var(--space-xs)); }
+  .m-shot[data-slot="2"] { --tx: calc(-1 * var(--space-xs) - 30% - var(--space-xs)); --ty: calc(-1 * var(--space-xs)); }
+  .m-shot:not([data-slot="0"]):hover { --s: .32; }
+  .m-shot figcaption { left: var(--space-xs); bottom: var(--space-xs); }
+  .m-shot__badge { top: var(--space-xs); left: var(--space-xs); }
+  .m-card .m-x { top: var(--space-xs); right: var(--space-xs); width: 32px; height: 32px; }
+  .m-card__body { padding: var(--space-md); gap: var(--space-sm); }
+  .m-card h3 { font-size: var(--text-2xl); }
+  .m-card header { min-height: 24px; }
+  .m-prices strong { font-size: var(--text-xl); }
+  .m-go { padding: var(--space-xs) var(--space-md); gap: var(--space-sm); }
+  .m-go__sum strong { font-size: 1.375rem; }
   html.js .m-card:not(.is-open) { transform: translateY(calc(100% + 24px)); }
   .map3d.has-card .m-bar, .map3d.has-card .m-compass, .map3d.has-card .m-scale { opacity: 0; pointer-events: none; }
   .m-help-grid { grid-template-columns: minmax(0, 1fr); } .m-help { max-height: 70%; overflow: auto; bottom: 72px; }
@@ -477,8 +492,18 @@ html.js .lang__list li[aria-selected="true"] .lang__tick { opacity: 1; transform
 .m-book__quote { display: flex; align-items: baseline; gap: var(--space-xs); flex-wrap: wrap; margin: 0; min-height: 1.6em; font-size: var(--text-sm); color: var(--color-muted); }
 .m-book__quote strong { font-size: 1.375rem; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .m-book__quote strong:empty { display: none; }
-.m-book .m-cta { border: 0; width: 100%; cursor: pointer; font-family: var(--font-body); }
-.m-book .m-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* price bar: pinned under the scrolling card body, the estimate beside the action */
+.m-go { flex: none; display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-lg); border-top: 1px solid var(--color-rule); background: var(--color-paper); }
+.m-go__sum { flex: 1; min-width: 0; display: grid; grid-template-columns: auto; margin: 0; line-height: 1.2; }
+.m-go__k, .m-go__v { font-size: var(--text-xs); color: var(--color-muted); }
+.m-go__sum strong { font: 400 1.625rem/1.1 var(--font-display); color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
+.m-go.has-total .m-go__sum strong { animation: m-tick var(--dur-short) var(--ease-out); }
+@keyframes m-tick { from { opacity: .4; transform: translateY(4px); } }
+.m-go .m-cta { flex: none; border: 0; padding: 0 var(--space-lg); cursor: pointer; font-family: var(--font-body); }
+.m-go--plain .m-go__sum { display: none; }
+.m-go--plain .m-cta { flex: 1; }
+.m-go .m-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .m-go.has-total .m-go__sum strong { animation: none; } }
 
 /* ---------- branded calendar and listbox (ui.js) ---------- */
 .dp-native, .ls-native { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0; pointer-events: none; }
