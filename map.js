@@ -177,18 +177,24 @@ pulse.rotation.x = -Math.PI / 2; pulse.position.y = 2.6; scene.add(pulse);
 let pulseT = -1;
 
 // ---------- HTML labels (crisp text, faded by distance) ----------
+// zone and place names follow the page language
+const zName = k => tr('zn_' + k), zShort = k => zName(k).split(' (')[0].split(' · ')[0];
+const FA = { 'Piscina': 'pool', 'Recepció': 'rec', 'Parc infantil': 'play', 'Petanca': 'pet' };
+const fName = f => FA[f.name] ? tr('fa_' + FA[f.name]) : f.name.split(' · ')[0];
 const labels = [];
 function label(text, x, z, kind, y = 10) {
-  const n = Object.assign(document.createElement('span'), { className: `m-label m-label--${kind}`, textContent: text });
-  labelBox.appendChild(n); labels.push({ n, v: new THREE.Vector3(x, y, z), kind }); return n;
+  const get = typeof text === 'function' ? text : null;
+  const n = Object.assign(document.createElement('span'), { className: `m-label m-label--${kind}`, textContent: get ? get() : text });
+  labelBox.appendChild(n); labels.push({ n, v: new THREE.Vector3(x, y, z), kind, get }); return n;
 }
+document.addEventListener('ridaura:lang', () => labels.forEach(l => { if (l.get) l.n.textContent = l.get(); }));
 label('Via Verda', wx(640), wz(73), 'road');
 label('C-65', wx(640), wz(496), 'road');
-for (const f of FACILITIES) if (f.name !== 'Recinte piscina') label(f.name.split(' · ')[0], wx(f.x + f.w / 2), wz(f.y + f.h / 2), 'place', (f.z || 3) + 8);
+for (const f of FACILITIES) if (f.name !== 'Recinte piscina') label(() => fName(f), wx(f.x + f.w / 2), wz(f.y + f.h / 2), 'place', (f.z || 3) + 8);
 Object.entries(GROUPS).forEach(([k, g]) => {
   const ps = PARCELS.filter(p => p.group === k);
   const cx = ps.reduce((a, p) => a + p.x + p.w / 2, 0) / ps.length, cy = ps.reduce((a, p) => a + p.y + p.h / 2, 0) / ps.length;
-  label(g.name.split(' (')[0].split(' · ')[0], wx(cx), wz(cy), 'zone', 14).dataset.g = k;
+  label(() => zShort(k), wx(cx), wz(cy), 'zone', 14).dataset.g = k;
 });
 const hoverChip = Object.assign(document.createElement('span'), { className: 'm-chip' });
 labelBox.appendChild(hoverChip);
@@ -346,7 +352,7 @@ function renderCard(p) {
   card.innerHTML = `
     <div class="m-card__media">${shotsOf(g).map((s, i) => shotHTML(s, i, g)).join('')}</div>
     <div class="m-card__body">
-      <header><span class="m-dot"></span><span>${g.name}</span><button class="m-x" aria-label="${tr('m_close')}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button></header>
+      <header><span class="m-dot"></span><span>${zName(p.group)}</span><button class="m-x" aria-label="${tr('m_close')}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button></header>
       <h3><small>${tr('m_parcel')}</small>${p.id}</h3>
       ${g.pitch ? `
       <dl class="m-facts">
@@ -360,7 +366,7 @@ function renderCard(p) {
         <div><span>${tr('m_high')}</span><strong data-rate="high">${fmtEur(48.40)}</strong><em data-per>${tr('m_per', { n: 2 })}</em></div>
       </div>
       <p class="m-note">${tr('m_note')}</p>`
-      : `<p class="m-note m-warn">${g.note}</p>
+      : `<p class="m-note m-warn">${tr('zt_' + p.group)}</p>
       <dl class="m-facts"><div><dt>${icon('wc')}${tr('m_wc')}</dt><dd>${wc.f.name}, ${tr('m_approx', { m: wcM })}</dd></div></dl>`}
       <form class="m-book" id="m-book-form" novalidate>
         <div class="m-book__dates">
@@ -404,6 +410,7 @@ function renderCard(p) {
     const q = window.ridauraQuote ? window.ridauraQuote(bk.in, bk.out, bk.people, type, bk.car) : { total: '', detail: '' };
     const est = bf.querySelector('.m-est');
     est.classList.toggle('has-total', !!q.total);
+    est.hidden = p.group === 'ev'; // EV row: type and price unknown, the note above already says so
     est.querySelector('.m-est__lines').innerHTML = (q.lines || []).map(l => `<li><span>${l.label}</span><span>${l.value}</span></li>`).join('');
     est.querySelector('.m-est__total strong').textContent = q.total;
     est.querySelector('.m-est__note').textContent = q.total ? q.note : q.detail;
@@ -547,7 +554,7 @@ function hoverAt(e) {
   hover = hit; paint();
   el.style.cursor = hover ? 'pointer' : '';
   hoverChip.classList.toggle('show', !!hover);
-  if (hover) hoverChip.textContent = `${hover.userData.p.id}  ${GROUPS[hover.userData.p.group].name.split(' (')[0].split(' · ')[0]}`;
+  if (hover) hoverChip.textContent = `${hover.userData.p.id}  ${zShort(hover.userData.p.group)}`;
 }
 el.addEventListener('pointerleave', () => { if (hover) { hover = null; paint(); hoverChip.classList.remove('show'); } });
 
@@ -647,15 +654,17 @@ root.querySelector('.m-compass').addEventListener('click', () => flyTo({ az: nor
 const sorted = [...PARCELS].sort((a, b) => a.id.localeCompare(b.id, 'ca', { numeric: true }));
 function fillPicker() {
   pick.innerHTML = `<option value="">${tr('m_find')}</option>` + Object.entries(GROUPS).map(([k, g]) =>
-    `<optgroup label="${g.name}">${sorted.filter(p => p.group === k).map(p => `<option>${p.id}</option>`).join('')}</optgroup>`).join('');
+    `<optgroup label="${zName(k)}">${sorted.filter(p => p.group === k).map(p => `<option>${p.id}</option>`).join('')}</optgroup>`).join('');
   if (selected) pick.value = selected.id;
+  pickUI?.refresh();
 }
 let pickUI = null;
 fillPicker(); document.addEventListener('ridaura:lang', fillPicker);
 pickUI = enhanceSelect(pick, { search: true, grid: true, placeholder: tr('m_find') });
 pick.addEventListener('change', () => { const p = PARCELS.find(q => q.id === pick.value); p ? selectParcel(p) : clearSel(); });
 legend.innerHTML = Object.entries(GROUPS).map(([k, g]) =>
-  `<li><button data-g="${k}" aria-pressed="false"><i style="background:${g.color}"></i>${g.name}</button></li>`).join('');
+  `<li><button data-g="${k}" aria-pressed="false"><i style="background:${g.color}"></i><span>${zName(k)}</span></button></li>`).join('');
+document.addEventListener('ridaura:lang', () => legend.querySelectorAll('button[data-g] > span').forEach(s => { s.textContent = zName(s.parentElement.dataset.g); }));
 legend.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   selectGroup(b.dataset.g);
