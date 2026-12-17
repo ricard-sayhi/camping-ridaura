@@ -128,24 +128,31 @@ for (const f of FACILITIES) {
 // ---------- pitch numbers: one spec for every plate ----------
 // Each texture is drawn at the plate's own aspect ratio (so nothing is stretched), at a fixed scale of
 // NUM.px canvas px per world unit. The type size is one value for all plates: the largest that fits the
-// tightest plate inside NUM.pad on every side. Same face, weight, tracking, colour and optical centre.
+// tightest plate inside NUM.pad on every side (EV04). Same face, weight, tracking, colour and optical centre.
 const NUM = { px: 12, pad: 1.4, track: 0.02, face: 'Manrope, system-ui, sans-serif', weight: 700, ink: '#1d211e', paper: '#ffffff', gap: 2.5 };
-const ctx0 = document.createElement('canvas').getContext('2d');
-function measure(text) { // width and cap height at 1px font size, including tracking
-  ctx0.font = `${NUM.weight} 100px ${NUM.face}`;
-  if ('letterSpacing' in ctx0) ctx0.letterSpacing = `${NUM.track * 100}px`;
-  const m = ctx0.measureText(text), cap = ctx0.measureText('0');
-  return { w: m.width / 100, cap: (cap.actualBoundingBoxAscent || 72) / 100 };
+// Each plate is its parcel's traced outline, inset by NUM.gap / 2 on every side. p.lx, p.ly is the
+// centre of the area where the shared size fits with NUM.pad clear of every edge (parcels.js);
+// p.fit is the largest size that fits there, so the shared size is the smallest fit. 217 stands upright, as on the plan.
+const NUM_SIZE = PARCELS.reduce((s, p) => Math.min(s, p.fit), Infinity);
+function inset(pts, d) { // miter offset towards the inside
+  const n = pts.length; let a = 0;
+  for (let i = 0; i < n; i++) { const [x1, y1] = pts[(i + n - 1) % n], [x2, y2] = pts[i]; a += x2 * y1 - x1 * y2; }
+  const sg = a > 0 ? 1 : -1;
+  const nrm = (p, q) => { const vx = q[0] - p[0], vy = q[1] - p[1], L = Math.hypot(vx, vy) || 1; return [-vy / L * sg, vx / L * sg]; };
+  return pts.map((b, i) => {
+    const n1 = nrm(pts[(i + n - 1) % n], b), n2 = nrm(b, pts[(i + 1) % n]);
+    let mx = n1[0] + n2[0], my = n1[1] + n2[1]; const L = Math.hypot(mx, my) || 1; mx /= L; my /= L;
+    const k = d / Math.max(.35, mx * n1[0] + my * n1[1]);
+    return [b[0] + mx * k, b[1] + my * k];
+  });
 }
-function numSize() { // world units: largest size that fits every plate inside the padding
-  return PARCELS.reduce((s, p) => {
-    const { w, cap } = measure(p.id), pw = p.w - NUM.gap - 2 * NUM.pad, ph = p.h - NUM.gap - 2 * NUM.pad;
-    return Math.min(s, pw / w, ph / cap);
-  }, Infinity);
+function plate(p) { // inset outline, its box and centre in plan px
+  const pts = inset(p.pts, NUM.gap / 2), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  return { pts, x0, y0, w, h, cx: x0 + w / 2, cy: y0 + h / 2 };
 }
-let NUM_SIZE = numSize();
-function numberTex(p) {
-  const W = Math.round((p.w - NUM.gap) * NUM.px), H = Math.round((p.h - NUM.gap) * NUM.px);
+function numberTex(p, pl) { // drawn over the plate's box; the cap face only shows the outline's part of it
+  const W = Math.round(pl.w * NUM.px), H = Math.round(pl.h * NUM.px);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d'), fpx = NUM_SIZE * NUM.px;
   x.fillStyle = NUM.paper; x.fillRect(0, 0, W, H);
@@ -153,21 +160,35 @@ function numberTex(p) {
   if ('letterSpacing' in x) x.letterSpacing = `${NUM.track * fpx}px`;
   const cap = x.measureText('0').actualBoundingBoxAscent || fpx * .72;
   x.fillStyle = NUM.ink; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.translate((p.lx - pl.x0) * W / pl.w, (p.ly - pl.y0) * H / pl.h);
+  if (p.rot) x.rotate(-Math.PI / 2);
   // tracking adds space after the last glyph too: shift left by half of it to stay optically centred
-  x.fillText(p.id, W / 2 + NUM.track * fpx / 2, H / 2 + cap / 2);
+  x.fillText(p.id, NUM.track * fpx / 2, cap / 2);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// cap UVs span the plate's box, so the texture lands where it was drawn; walls carry no texture
+const V0 = new THREE.Vector2();
+const capUV = pl => ({
+  generateTopUV: (g, v, a, b, c) => [a, b, c].map(i => new THREE.Vector2((v[i * 3] + pl.w / 2) / pl.w, (v[i * 3 + 1] + pl.h / 2) / pl.h)),
+  generateSideWallUV: () => [V0, V0, V0, V0],
+});
+function plateGeo(pl) { // 1 unit tall, centred on y like a box, so scale.y sets the height
+  const shape = new THREE.Shape(pl.pts.map(([x, y]) => new THREE.Vector2(x - pl.cx, -(y - pl.cy))));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 1, bevelEnabled: false, UVGenerator: capUV(pl) });
+  geo.rotateX(-Math.PI / 2); geo.translate(0, -.5, 0);
+  return geo;
 }
 const BASE_H = 1.6;
 const meshes = [];
 const edgeMat = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .9 });
 for (const p of PARCELS) {
-  const g = GROUPS[p.group];
+  const g = GROUPS[p.group], pl = plate(p);
   const side = std(g.color, { transparent: true });
-  const top = std('#ffffff', { transparent: true, map: numberTex(p) });
-  const geo = new THREE.BoxGeometry(p.w - NUM.gap, 1, p.h - NUM.gap);
-  const m = add(geo, [side, side, top, side, side, side], wx(p.x + p.w / 2), 2, wz(p.y + p.h / 2));
+  const top = std('#ffffff', { transparent: true, map: numberTex(p, pl) });
+  const geo = plateGeo(pl);
+  const m = add(geo, [top, side], wx(pl.cx), 2, wz(pl.cy));
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat); m.add(edges);
-  m.userData = { p, side, top, h: BASE_H, hGoal: BASE_H, col: new THREE.Color(g.color), colGoal: new THREE.Color(g.color),
+  m.userData = { p, pl, side, top, h: BASE_H, hGoal: BASE_H, col: new THREE.Color(g.color), colGoal: new THREE.Color(g.color),
     topCol: new THREE.Color('#ffffff'), topGoal: new THREE.Color('#ffffff'), op: .6, opGoal: .6, delay: 0 };
   meshes.push(m);
 }
@@ -315,7 +336,7 @@ function aerialOf(p) {
     x.drawImage(campImg, 0, 0);
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.strokeStyle = '#ffffff'; x.lineWidth = 3; x.setLineDash([8, 6]);
-    x.strokeRect(W / 2 - p.w * k / 2, H / 2 - p.h * k / 2, p.w * k, p.h * k);
+    x.beginPath(); p.pts.forEach(([px, py]) => x.lineTo(W / 2 + (px - cxp) * k, H / 2 + (py - cyp) * k)); x.closePath(); x.stroke();
   };
   campImg.complete ? draw() : campImg.addEventListener('load', draw, { once: true });
   return c;
@@ -750,8 +771,7 @@ try { const mine = PARCELS.find(p => p.id === localStorage.getItem('ridaura.pitc
 paint();
 renderer.setAnimationLoop(frame);
 document.fonts.load(`${NUM.weight} 48px Manrope`).then(() => {
-  NUM_SIZE = numSize();
-  for (const mm of meshes) { const old = mm.userData.top.map; mm.userData.top.map = numberTex(mm.userData.p); mm.userData.top.needsUpdate = true; old.dispose(); }
+  for (const mm of meshes) { const old = mm.userData.top.map; mm.userData.top.map = numberTex(mm.userData.p, mm.userData.pl); mm.userData.top.needsUpdate = true; old.dispose(); }
   window.ridauraMap.numSize = NUM_SIZE;
 });
 root.querySelectorAll('.m-chrome, .m-help').forEach(n => { n.hidden = false; });
