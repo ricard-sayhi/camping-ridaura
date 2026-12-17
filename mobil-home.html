@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ca" data-title-key="nav_mh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mòbil-homes · Camping Ridaura</title>
+<meta name="claude:search" content="Design preview of a campsite mobile-home page: a photo gallery with filters and a lightbox, a navigable 3D model of the interior with room-by-room views, the equipment list and booking contact. Light, editorial look in five languages.">
+<meta name="description" content="Càmping familiar entre les Gavarres i el mar, a 8 km de la platja. Parcel·les de mínim 90 m², mòbil-homes amb aire condicionat i una piscina gran entre pins.">
+<link rel="canonical" href="https://www.campingridaura.com/mobil-home">
+<link rel="alternate" hreflang="ca" href="https://www.campingridaura.com/">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Camping Ridaura · L’estiu comença sota els pins">
+<meta property="og:description" content="Càmping familiar entre les Gavarres i el mar, a 8 km de la platja.">
+<meta property="og:image" content="img/mh/CAMPINGRIDAURA2024-81.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/mh/CAMPINGRIDAURA2024-81.jpg">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="mh">
+<a class="skip" href="#main" data-i18n="skip">Salta al contingut</a>
+<header class="nav" id="nav">
+  <div class="container nav__row">
+    <a class="nav__brand" aria-label="Camping Ridaura, inici" data-i18n-label="nav_home" href="index.html"><img src="img/logo.png" width="608" height="438" alt="Camping Ridaura"></a>
+    <nav aria-label="Principal" data-i18n-label="nav_label" class="nav__links" id="menu">
+      <ul class="nav__group nav__group--here" data-i18n-label="nav_g_home" aria-label="A la pàgina d’inici">
+        <li><a href="index.html#inici" data-i18n="nav_map">Reserva</a></li>
+        <li><a href="index.html#preus" data-i18n="nav_prices">Preus</a></li>
+        <li><a href="index.html#arribar" data-i18n="nav_route">Com arribar</a></li>
+      </ul>
+      <ul class="nav__group nav__group--pages" data-i18n-label="nav_g_pages" aria-label="Altres pàgines">
+        <li><a href="mobil-home.html" aria-current="page" data-i18n="nav_mh">Mòbil-homes</a></li>
+        <li><a href="serveis.html" data-i18n="nav_services">Serveis</a></li>
+        <li><a href="entorn.html" data-i18n="en_title">Entorn</a></li>
+        <li><a href="faq.html" data-faq-link data-i18n="nav_faq">Preguntes</a></li>
+      </ul>
+    </nav>
+    <label class="visually-hidden" for="lang">Idioma</label>
+    <select id="lang" class="nav__lang"></select>
+    <a class="btn btn--primary nav__cta" href="index.html#preus" data-cta>Guarda les dates</a>
+    <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Menú" data-i18n-label="nav_menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="mh-hero" aria-labelledby="mh-h">
+  <div class="container mh-hero__grid">
+    <div class="mh-hero__text">
+      <h1 id="mh-h" data-enter="0" data-i18n="mh_h">Una casa sota els pins</h1>
+      <p class="lead" data-enter="1" data-i18n="mh_p">Mòbil-homes per a 4 persones, amb una distribució encertada i aire condicionat.</p>
+      <div class="mh-hero__actions" data-enter="2">
+        <a class="btn btn--primary" href="tel:+34639434557" data-i18n="mh_call">Truca per reservar</a>
+        <a class="btn btn--secondary" href="index.html#mapa-mh" data-i18n="mh_map">Mira on són al plànol</a>
+      </div>
+      <dl class="mh-facts" data-enter="3">
+        <div><dt data-icon="group" data-i18n="mh_f_people">Persones</dt><dd data-i18n="mh_f_people_v">de 1 a 4</dd></div>
+        <div><dt data-icon="bed" data-i18n="mh_f_rooms">Habitacions</dt><dd data-i18n="mh_f_rooms_v">doble i dos llits</dd></div>
+        <div><dt data-icon="ac_unit" data-i18n="mh_f_clima">Clima</dt><dd data-i18n="mh_f_clima_v">aire condicionat</dd></div>
+        <div><dt data-icon="pets" data-icon-mod="no" data-i18n="mh_f_pets">Gossos</dt><dd data-i18n="mh_f_pets_v">no permesos</dd></div>
+      </dl>
+    </div>
+    <figure class="mh-hero__photo mh-slides" data-enter="4" aria-roledescription="carousel" data-i18n-label="mh_slides">
+      <div class="mh-slides__track" aria-live="off"><img class="mh-slide" src="img/mh/CAMPINGRIDAURA2024-81.jpg" width="701" height="467" alt="Un mòbil-home amb pèrgola entre pins i alzines"><img class="mh-slide" src="img/mh/CAMPINGRIDAURA2024-80.jpg" width="701" height="467" alt="La terrassa coberta amb taula i cadires" loading="lazy"><img class="mh-slide" src="img/mh/CAMPINGRIDAURA2024-63.jpg" width="701" height="467" alt="Una família esmorzant a la terrassa" loading="lazy"><img class="mh-slide" src="img/mh/CAMPINGRIDAURA2024-68.jpg" width="701" height="467" alt="La sala amb el sofà i la cuina" loading="lazy"><img class="mh-slide" src="img/mh/MH_LivingRoom_0001.jpg" width="540" height="360" alt="Sala i cuina parades per esmorzar" loading="lazy"><img class="mh-slide" src="img/mh/CAMPINGRIDAURA2024-74.jpg" width="701" height="467" alt="L’habitació amb el llit de matrimoni" loading="lazy"><img class="mh-slide" src="img/mh/CAMPINGRIDAURA2024-76-1.jpg" width="701" height="467" alt="La sala oberta cap a les habitacions" loading="lazy"><img class="mh-slide" src="img/mh/MH_Livingroom02-Copy.jpg" width="540" height="360" alt="La cuina amb fogons de gas" loading="lazy"></div>
+      <div class="mh-slides__bar"><div class="mh-slides__dots"></div><button type="button" class="mh-slides__pause" aria-pressed="false" data-i18n-label="mh_pause" aria-label="Atura el passi"></button></div>
+    </figure>
+  </div>
+</section>
+
+<section class="iv-sec" aria-labelledby="iv-h">
+  <div class="container">
+    <div class="iv-sec__head"><h2 id="iv-h" data-i18n="mh_3d_h">Entra-hi abans d’arribar</h2><p data-i18n="mh_3d_p">Arrossega per girar, roda o pessiga per apropar, o tria una estança.</p></div>
+    <div class="iv-stage" id="iv">
+      <img class="iv-stage__poster" src="img/mh/MH_Croquis_0001.jpg" width="942" height="638" alt="Plànol 3D del mòbil-home: bany, habitació doble, sala, cuina, WC i habitació de dos llits">
+      <div class="iv-stage__view"></div>
+      <div class="iv-rooms" role="group" data-i18n-label="mh_3d_p"><button type="button" class="chip" data-room="outside" data-i18n="mh_3d_out">Exterior</button><button type="button" class="chip" data-room="" data-i18n="mh_3d_in">Interior</button><button type="button" class="chip" data-room="living" data-i18n="r_living">Sala</button><button type="button" class="chip" data-room="kitchen" data-i18n="r_kitchen">Cuina</button><button type="button" class="chip" data-room="double" data-i18n="r_double">Habitació doble</button><button type="button" class="chip" data-room="twin" data-i18n="r_twin">Dos llits</button><button type="button" class="chip" data-room="bath" data-i18n="r_bath">Bany</button><button type="button" class="chip" data-room="wc" data-i18n="r_wc">WC</button></div>
+      <figure class="iv-ref"><button type="button" class="iv-ref__btn" aria-pressed="false"><img src="img/mh/MH_Croquis_0001.jpg" width="942" height="638" alt=""><span data-i18n="mh_3d_ref">El plànol original</span></button></figure>
+    </div>
+    <p class="muted iv-sec__note" data-i18n="mh_3d_note">Interior fet a partir del plànol 3D del càmping, exterior a partir de les fotos. Mides aproximades.</p>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="gal-h">
+  <div class="container">
+    <div class="gal__head"><h2 id="gal-h" data-i18n="mh_gal_h">Fora i dins</h2><div class="gal__chips" role="group"><button type="button" class="chip" data-f="all" aria-pressed="true" data-i18n="g_all">Totes</button><button type="button" class="chip" data-f="out" aria-pressed="false" data-i18n="g_out">Fora</button><button type="button" class="chip" data-f="in" aria-pressed="false" data-i18n="g_in">Sala i cuina</button><button type="button" class="chip" data-f="sleep" aria-pressed="false" data-i18n="g_sleep">Habitacions</button><button type="button" class="chip" data-f="bath" aria-pressed="false" data-i18n="g_bath">Bany</button></div></div>
+    <ul class="gal__grid">
+      <li class="gal__item gal__item--w" data-g="out"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: La terrassa coberta amb taula i cadires"><img src="img/mh/CAMPINGRIDAURA2024-80.jpg" width="701" height="467" loading="lazy" alt="La terrassa coberta amb taula i cadires"></button></li>
+      <li class="gal__item gal__item--w" data-g="out"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: Una família esmorzant a la terrassa"><img src="img/mh/CAMPINGRIDAURA2024-63.jpg" width="701" height="467" loading="lazy" alt="Una família esmorzant a la terrassa"></button></li>
+      <li class="gal__item gal__item--w" data-g="in"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: La sala amb el sofà i la cuina"><img src="img/mh/CAMPINGRIDAURA2024-68.jpg" width="701" height="467" loading="lazy" alt="La sala amb el sofà i la cuina"></button></li>
+      <li class="gal__item gal__item--p" data-g="in"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: La cuina vista de llarg"><img src="img/mh/CAMPINGRIDAURA2024-71.jpg" width="311" height="467" loading="lazy" alt="La cuina vista de llarg"></button></li>
+      <li class="gal__item gal__item--w" data-g="sleep"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: L’habitació amb el llit de matrimoni"><img src="img/mh/CAMPINGRIDAURA2024-74.jpg" width="701" height="467" loading="lazy" alt="L’habitació amb el llit de matrimoni"></button></li>
+      <li class="gal__item gal__item--p" data-g="sleep"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: L’habitació amb dos llits individuals"><img src="img/mh/CAMPINGRIDAURA2024-72.jpg" width="311" height="467" loading="lazy" alt="L’habitació amb dos llits individuals"></button></li>
+      <li class="gal__item gal__item--p" data-g="bath"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: El bany amb la dutxa"><img src="img/mh/CAMPINGRIDAURA2024-75-1.jpg" width="311" height="467" loading="lazy" alt="El bany amb la dutxa"></button></li>
+      <li class="gal__item gal__item--w" data-g="in"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: La sala oberta cap a les habitacions"><img src="img/mh/CAMPINGRIDAURA2024-76-1.jpg" width="701" height="467" loading="lazy" alt="La sala oberta cap a les habitacions"></button></li>
+      <li class="gal__item gal__item--w" data-g="in"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: Sala i cuina parades per esmorzar"><img src="img/mh/MH_LivingRoom_0001.jpg" width="540" height="360" loading="lazy" alt="Sala i cuina parades per esmorzar"></button></li>
+      <li class="gal__item gal__item--w" data-g="in"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: La cuina amb fogons de gas"><img src="img/mh/MH_Livingroom02-Copy.jpg" width="540" height="360" loading="lazy" alt="La cuina amb fogons de gas"></button></li>
+      <li class="gal__item gal__item--w" data-g="out"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: Un mòbil-home entre els pins"><img src="img/mh/MH_Exterior_0013.jpg" width="632" height="360" loading="lazy" alt="Un mòbil-home entre els pins"></button></li>
+      <li class="gal__item gal__item--x" data-g="out"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: La fila de mòbil-homes al llarg del camí"><img src="img/mh/Exterior_0005.jpg" width="1919" height="932" loading="lazy" alt="La fila de mòbil-homes al llarg del camí"></button></li>
+      <li class="gal__item gal__item--x" data-g="out"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: Mòbil-homes nous amb pèrgola"><img src="img/mh/Trigano001.jpg" width="1152" height="492" loading="lazy" alt="Mòbil-homes nous amb pèrgola"></button></li>
+      <li class="gal__item gal__item--w" data-g="out"><button type="button" class="gal__btn" data-i18n-zoom aria-label="Amplia la foto: Els mòbil-homes vistos des de dalt, al costat de la Via Verda"><img src="img/mh/CAMPINGRIDAURA2024-57.jpg" width="623" height="467" loading="lazy" alt="Els mòbil-homes vistos des de dalt, al costat de la Via Verda"></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="eq band--cream" aria-labelledby="eq-h">
+  <div class="container eq__grid">
+    <div>
+      <h2 id="eq-h" data-i18n="mh_eq_h">Equipament</h2>
+      <div class="eq__cols">
+        <div><h3 data-i18n="eq_rooms">Habitacions i WC</h3><ul><li data-icon="bed" data-i18n="e_double">Llit de matrimoni</li><li data-icon="single_bed" data-i18n="e_twin">2 llits individuals</li><li data-icon="wc" data-i18n="e_wc">Lavabo privat</li><li data-icon="shower" data-i18n="e_shower">Dutxa</li></ul></div>
+        <div><h3 data-i18n="eq_kitchen">Cuina</h3><ul><li data-icon="microwave" data-i18n="e_micro">Microones</li><li data-icon="kitchen" data-i18n="e_fridge">Nevera</li><li data-icon="water_drop" data-i18n="e_sink">Pica</li><li data-icon="flatware" data-i18n="e_dishes">Vaixella i estris de cuina</li><li data-icon="coffee_maker" data-i18n="e_coffee">Cafetera Nespresso</li></ul></div>
+        <div><h3 data-i18n="eq_comfort">Comoditats</h3><ul><li data-icon="ac_unit" data-i18n="e_ac">Aire condicionat</li><li data-icon="tv" data-i18n="e_tv">Televisió</li><li data-icon="wifi" data-i18n="e_wifi">Wifi</li><li data-icon="deck" data-i18n="e_terrace">Taula i cadires a fora</li></ul></div>
+      </div>
+    </div>
+    <aside class="eq__price">
+      <h3 data-i18n="mh_price_h">Preu</h3>
+      <p class="figure" data-i18n="mh_price">Preu a consultar</p>
+      <p data-i18n="mh_phone">Truca al 639 434 557 per a dates i consultes.</p>
+      <a class="btn btn--primary" href="tel:+34639434557" data-i18n="mh_call">Truca per reservar</a>
+      <p class="muted eq__tax" data-i18n="mh_tax">IVA del 10% inclòs. Taxa turística a part des de l’1 d’abril de 2026: 0,99 € per persona i nit, majors de 16 anys, fins a 7 nits. El dia d’arribada hi podeu entrar a partir de les 14:00. Els llençols no hi són inclosos: roba de llit a 10 € la unitat.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<dialog class="lb" aria-label="Fotos" data-i18n-label="sv_photos">
+  <img class="lb__img" src="img/mh/CAMPINGRIDAURA2024-80.jpg" width="701" height="467" alt="">
+  <p class="lb__count"></p>
+  <button type="button" class="lb__btn lb__prev" data-i18n-label="lb_prev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <button type="button" class="lb__btn lb__next" data-i18n-label="lb_next" aria-label="Següent"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <button type="button" class="lb__btn lb__close" data-i18n-label="lb_close" aria-label="Tanca"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</dialog>
+
+<footer class="foot">
+  <div class="container foot__grid">
+    <div>
+      <p class="foot__name">Camping Ridaura</p>
+      <p data-i18n="foot_line">Entre les Gavarres i la Costa Brava, enmig de la natura.</p>
+    </div>
+    <address>Crta. Girona-Platja d’Aro (C-65), km 6,5<br>17240 Llagostera, Girona<br><a href="tel:+34639434557">+34 639 434 557</a><br><a href="mailto:info@campingridaura.com">info@campingridaura.com</a></address>
+    <p class="muted"><span data-i18n="foot_reg">Registre de turisme</span>: KG-000067<br><span data-i18n="foot_credit">Ortofoto de l’ICGC, CC BY 4.0.</span></p>
+    <p><a href="faq.html" data-faq-link data-faq-link-foot data-i18n="faq_all">Totes les preguntes freqüents</a></p>
+    <p class="muted foot__proto" data-i18n="foot_proto">Prototip de disseny, no és la web oficial.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Accions ràpides" data-i18n-label="dock_label">
+  <a href="tel:+34639434557" data-i18n="c_call">Truca</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.8275682551463,2.958187479864103" target="_blank" rel="noopener" data-i18n="c_dir">Ruta</a>
+  <a class="dock__main" href="index.html#preus" data-cta>Guarda les dates</a>
+</nav>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+<script type="module" src="motion.js"></script>
+<script type="module" src="mh.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ca" data-title-key="doc_home" data-title-full>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camping Ridaura · Càmping familiar a la Costa Brava</title>
+<meta name="claude:search" content="Design preview of a family campsite website that opens on an interactive 3D map of every pitch, built on a real aerial photo. Visitors fly the camera, pick a pitch to see its photo, aerial view and prices, then plan dates with a price calculator. Light, editorial look in five languages.">
+<meta name="description" content="Càmping familiar entre les Gavarres i el mar, a 8 km de la platja. Parcel·les de mínim 90 m², mòbil-homes amb aire condicionat i una piscina gran entre pins.">
+<link rel="canonical" href="https://www.campingridaura.com/">
+<link rel="alternate" hreflang="ca" href="https://www.campingridaura.com/">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Camping Ridaura · L’estiu comença sota els pins">
+<meta property="og:description" content="Càmping familiar entre les Gavarres i el mar, a 8 km de la platja.">
+<meta property="og:image" content="img/CAMPINGRIDAURA2024-20.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ortho-camping-1600.jpg" imagesrcset="img/ortho-camping-960.jpg 960w, img/ortho-camping-1600.jpg 1600w, img/ortho-camping.jpg 2880w" imagesizes="100vw" media="(min-width: 52.01rem)" fetchpriority="high">
+<link rel="preload" as="image" href="img/ortho-camping-phone.jpg" media="(max-width: 52rem)" fetchpriority="high">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Campground","name":"Camping Ridaura","url":"https://www.campingridaura.com/","telephone":"+34639434557","email":"info@campingridaura.com",
+"image":"https://www.campingridaura.com/wp-content/uploads/2024/03/CAMPINGRIDAURA2024-20.jpg",
+"address":{"@type":"PostalAddress","streetAddress":"Crta. Girona-Platja d’Aro (C-65), km 6.5","addressLocality":"Llagostera","addressRegion":"Girona","addressCountry":"ES"},
+"geo":{"@type":"GeoCoordinates","latitude":41.8275682551463,"longitude":2.958187479864103},"petsAllowed":false,
+"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi gratuït","value":true},{"@type":"LocationFeatureSpecification","name":"Bar-restaurant","value":true}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Salta al contingut</a>
+
+<header class="nav" id="nav">
+  <div class="container nav__row">
+    <a class="nav__brand" aria-label="Camping Ridaura, inici" data-i18n-label="nav_home" href="#main"><img src="img/logo.png" width="608" height="438" alt="Camping Ridaura"></a>
+    <nav aria-label="Principal" data-i18n-label="nav_label" class="nav__links" id="menu">
+      <ul class="nav__group nav__group--here" data-i18n-label="nav_g_here" aria-label="En aquesta pàgina">
+        <li><a href="#inici" data-explore-link data-i18n="nav_map">Reserva</a></li>
+        <li><a href="#preus" data-i18n="nav_prices">Preus</a></li>
+        <li><a href="#arribar" data-i18n="nav_route">Com arribar</a></li>
+      </ul>
+      <ul class="nav__group nav__group--pages" data-i18n-label="nav_g_pages" aria-label="Altres pàgines">
+        <li><a href="mobil-home.html" data-i18n="nav_mh">Mòbil-homes</a></li>
+        <li><a href="serveis.html" data-i18n="nav_services">Serveis</a></li>
+        <li><a href="entorn.html" data-i18n="en_title">Entorn</a></li>
+        <li><a href="faq.html" data-faq-link data-i18n="nav_faq">Preguntes</a></li>
+      </ul>
+    </nav>
+    <label class="visually-hidden" for="lang">Idioma</label>
+    <select id="lang" class="nav__lang"></select>
+    <a class="btn btn--primary nav__cta" href="#preus" data-cta>Guarda les dates</a>
+    <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Menú" data-i18n-label="nav_menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<section class="stage" id="inici" aria-labelledby="hero-h">
+  <div class="stage__copy">
+    <div class="container stage__row">
+      <div class="stage__text">
+        <h1 id="hero-h" data-i18n="hero_h">L’estiu comença sota els pins</h1>
+        <p class="lead" data-i18n="hero_p">Càmping familiar a Llagostera, en plena natura, a deu minuts del mar.</p>
+        <div class="stage__actions">
+          <button class="btn btn--primary" type="button" data-explore><span data-i18n="explore">Explora el càmping en 3D</span></button>
+          <a class="btn btn--quiet" href="#preus" data-i18n="f_go">Calcula el preu</a>
+        </div>
+        <p class="stage__hint" data-i18n="hint">Arrossega el mapa o tria una parcel·la per veure-la de prop.</p>
+      </div>
+    </div>
+  </div>
+  <div id="map3d" class="map3d is-sat">
+    <div class="m-canvas"><picture><source media="(max-width: 52rem)" srcset="img/ortho-camping-phone.jpg" width="900" height="987"><img class="m-fallback" src="img/ortho-camping-1600.jpg" srcset="img/ortho-camping-960.jpg 960w, img/ortho-camping-1600.jpg 1600w, img/ortho-camping.jpg 2880w" sizes="100vw" fetchpriority="high" width="2880" height="987" alt="Vista aèria del càmping entre la Via Verda i la C-65"></picture></div>
+    <div class="m-labels" aria-hidden="true"></div>
+    <div class="m-shade" aria-hidden="true"></div>
+
+    <div hidden class="m-top m-chrome">
+      <button class="m-exit" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="m_exit">Torna a la web</span></button>
+      <div class="m-find">
+        <label class="visually-hidden" for="m-pick" data-i18n="m_find">Cerca una parcel·la</label>
+        <select id="m-pick"></select>
+      </div>
+      <details class="m-zones"><summary data-i18n="m_zones">Zones</summary><ul class="m-legend"></ul></details>
+    </div>
+
+    <div hidden class="m-bar m-chrome" role="toolbar" aria-label="Controls del plànol">
+      <div class="m-seg"><button data-look="sat" aria-pressed="true" data-i18n="m_sat">Satèl·lit</button><button data-look="model" aria-pressed="false" data-i18n="m_model">Maqueta</button></div>
+      <div class="m-seg"><button data-mode="2d" aria-pressed="false">2D</button><button data-mode="3d" aria-pressed="true">3D</button></div>
+      <button data-act="out" aria-label="Allunya"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button data-act="in" aria-label="Apropa"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button data-act="left" aria-label="Gira a l’esquerra"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6a5 5 0 1 1-.5 4M4 2v4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button data-act="right" aria-label="Gira a la dreta"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 6a5 5 0 1 0 .5 4M12 2v4H8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button data-act="reset" aria-label="Vista inicial"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button data-act="help" aria-label="Dreceres i gestos" aria-expanded="false">?</button>
+    </div>
+
+    <button hidden class="m-compass m-chrome" type="button" aria-label="Orienta al nord"><i aria-hidden="true"><b>N</b></i></button>
+    <div hidden class="m-scale m-chrome" aria-hidden="true"><i></i><span>50 m</span></div>
+    <p class="m-credit">Ortofoto <a href="https://www.icgc.cat" target="_blank" rel="noopener">ICGC</a>, CC BY 4.0</p>
+
+    <aside hidden class="m-help" aria-hidden="true" aria-labelledby="m-help-h">
+      <header><h2 id="m-help-h" data-i18n="h_title">Com navegar</h2><button class="m-x" type="button" aria-label="Tanca"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button></header>
+      <div class="m-help-grid">
+        <div><h4 data-i18n="h_mouse">Ratolí</h4><dl>
+          <div><dt data-i18n="h_drag">Arrossega</dt><dd data-i18n="h_move">Moure</dd></div>
+          <div><dt data-i18n="h_rdrag">Botó dret o Alt + arrossega</dt><dd data-i18n="h_rotate">Girar i inclinar</dd></div>
+          <div><dt data-i18n="h_wheel">Roda</dt><dd data-i18n="h_zoom">Zoom on apuntes</dd></div>
+          <div><dt data-i18n="h_dbl">Doble clic</dt><dd data-i18n="h_fly">Apropar-s’hi</dd></div></dl></div>
+        <div><h4 data-i18n="h_pad">Trackpad i pantalla tàctil</h4><dl>
+          <div><dt data-i18n="h_two">Dos dits</dt><dd data-i18n="h_move">Moure</dd></div>
+          <div><dt data-i18n="h_pinch">Pessic</dt><dd data-i18n="h_zoomp">Zoom</dd></div>
+          <div><dt data-i18n="h_twist">Gira dos dits o Alt + dos dits</dt><dd data-i18n="h_rotate">Girar i inclinar</dd></div>
+          <div><dt data-i18n="h_tap">Toc</dt><dd data-i18n="h_pick">Triar una parcel·la</dd></div></dl></div>
+        <div><h4 data-i18n="h_keys">Teclat</h4><dl>
+          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd data-i18n="h_move">Moure</dd></div>
+          <div><dt><kbd>Q</kbd><kbd>E</kbd> <kbd>R</kbd><kbd>F</kbd></dt><dd data-i18n="h_rotate">Girar i inclinar</dd></div>
+          <div><dt><kbd>+</kbd><kbd>−</kbd></dt><dd data-i18n="h_zoomp">Zoom</dd></div>
+          <div><dt><kbd>Shift</kbd></dt><dd data-i18n="h_fast">Més ràpid</dd></div>
+          <div><dt><kbd>N</kbd> <kbd>C</kbd> <kbd>H</kbd></dt><dd data-i18n="h_nch">Nord, centrar, inici</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd data-i18n="h_esc">Tornar a la web</dd></div></dl></div>
+      </div>
+    </aside>
+
+    <aside class="m-card" aria-hidden="true" aria-live="polite"></aside>
+  </div>
+
+</section>
+
+<aside class="back" id="back" hidden>
+  <div class="container back__row">
+    <p><strong data-i18n="back_title">Benvinguts de nou.</strong> <span data-back-body></span></p>
+    <div class="back__actions">
+      <a class="btn btn--primary" href="#preus" data-back-cta>Guarda les dates</a>
+      <a class="link" href="#inici" data-explore-link data-i18n="back_change">Tria una altra parcel·la</a>
+    </div>
+  </div>
+</aside>
+
+<section class="book" aria-labelledby="book-h">
+  <div class="container">
+    <h2 id="book-h" class="visually-hidden" data-i18n="f_go">Calcula el preu</h2>
+    <form class="quick" id="quick" action="#preus">
+      <label><span data-i18n="f_in">Arribada</span><input type="date" name="in" required></label>
+      <label><span data-i18n="f_out">Sortida</span><input type="date" name="out" required></label>
+      <label><span data-i18n="f_people">Persones</span><input type="number" name="people" min="1" max="6" value="4" inputmode="numeric"></label>
+      <label><span data-i18n="f_type">Allotjament</span>
+        <select name="type"><option value="pitch" data-i18n="t_pitch">Parcel·la</option><option value="mh" data-i18n="t_mh">Mòbil-home</option></select></label>
+      <button class="btn btn--primary" type="submit" data-i18n="f_go">Calcula el preu</button>
+    </form>
+    <p class="book__status" id="status"></p>
+  </div>
+</section>
+
+<section class="day" id="dia" aria-labelledby="day-h">
+  <div class="container">
+    <h2 id="day-h" data-i18n="day_h">Un dia a Ridaura</h2>
+    <ol class="day__list">
+      <li class="moment">
+        <figure class="photo"><img src="img/pirinexus.jpg" width="1400" height="788" loading="lazy" alt="Dos ciclistes fent la ruta Pirinexus entre prats verds"></figure>
+        <div class="moment__text"><p class="moment__time">09:00</p><h3 data-i18n="d1_h">Bicicleta per la Via Verda</h3><p data-i18n="d1_p">Antigues vies de tren convertides en camins planers, al costat del càmping.</p><p class="figure" data-i18n="d1_f">160 km per cinc comarques</p></div>
+      </li>
+      <li class="moment">
+        <figure class="photo"><img src="img/CAMPINGRIDAURA2024-20.jpg" width="1400" height="934" loading="lazy" alt="La gran piscina del càmping amb gespa i arbres al voltant"></figure>
+        <div class="moment__text"><p class="moment__time">13:00</p><h3 data-i18n="d2_h">Piscina entre pins</h3><p data-i18n="d2_p">Una piscina gran per nedar, jugar o estirar-se al sol, amb racons d’ombra.</p><p class="figure" data-i18n="d2_f">Sol i ombra</p></div>
+      </li>
+      <li class="moment">
+        <figure class="photo"><img src="img/costa-brava-entorn.jpg" width="1400" height="788" loading="lazy" alt="Vista aèria de les cales i la costa de la Costa Brava"></figure>
+        <div class="moment__text"><p class="moment__time">17:00</p><h3 data-i18n="d3_h">La platja, a deu minuts</h3><p data-i18n="d3_p">Platges i cales de la Costa Brava: Sant Feliu de Guíxols a 8 km, S’Agaró a 9 i Platja d’Aro a 10.</p><p class="figure" data-i18n="d3_f">8 km fins al mar</p></div>
+      </li>
+      <li class="moment">
+        <figure class="photo"><img src="img/CAMPINGRIDAURA2024-18.jpg" width="1400" height="934" loading="lazy" alt="Campistes sopant a la terrassa coberta del bar-restaurant"></figure>
+        <div class="moment__text"><p class="moment__time">21:00</p><h3 data-i18n="d4_h">Sopar a la terrassa</h3><p data-i18n="d4_p">Tapes, plats locals o una copa a l’aire lliure a la terrassa del bar.</p><p class="figure" data-i18n="d4_f">Bar, restaurant i botiga</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="stays" id="estades" aria-labelledby="stays-h">
+  <div class="container">
+    <h2 id="stays-h" data-i18n="stays_h">Vine a passar-hi les vacances</h2>
+    <div class="stays__grid">
+      <article class="stay stay--main">
+        <figure class="photo"><img src="img/mh/CAMPINGRIDAURA2024-81.jpg" width="701" height="467" loading="lazy" alt="Un mòbil-home amb pèrgola entre els pins"></figure>
+        <h3 data-i18n="s2_h">Mòbil-home</h3>
+        <p data-i18n="s2_p">La intimitat d’una casa per a 1 a 4 persones, amb aire condicionat, cuina, bany i terrassa.</p>
+        <p class="figure stay__price" data-i18n="s2_price">Preu a consultar</p>
+        <a class="link" href="mobil-home.html" data-i18n="m_see_mh">Veure el mòbil-home</a>
+        <p class="stay__note" data-icon="pets" data-icon-mod="no" data-i18n="s_no_pets">No s’hi admeten animals.</p>
+      </article>
+      <article class="stay">
+        <figure class="photo"><img src="img/CAMPINGRIDAURA2024-101.jpg" width="1400" height="932" loading="lazy" alt="Una autocaravana aparcada a l’ombra dels pins en una parcel·la"></figure>
+        <h3 data-i18n="s1_h">Parcel·la</h3>
+        <p data-i18n="s1_p">L’encant d’acampar a l’aire lliure, amb tenda, caravana, camper o autocaravana. Mínim 90 m², d’1 a 6 persones, amb electricitat i wifi.</p>
+        <p class="figure stay__price" data-i18n="s1_price">des de 31,51 € la nit, 2 persones</p>
+        <a class="link" href="#inici" data-explore-link data-i18n="s_see">Veure al plànol</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="prices band--cream" id="preus" aria-labelledby="price-h">
+  <div class="container prices__grid">
+    <div>
+      <h2 id="price-h" data-i18n="price_h">Quant us costarà</h2>
+      <p class="prices__intro" data-i18n="price_p">Tarifes 2026 per nit, IVA inclòs. Compten les persones a partir de 4 anys.</p>
+      <form class="calc" id="calc">
+        <label><span data-i18n="f_in">Arribada</span><input type="date" name="in"></label>
+        <label><span data-i18n="f_out">Sortida</span><input type="date" name="out"></label>
+        <label><span data-i18n="p_adults">Persones (4 anys o més)</span><input type="number" name="people" min="1" max="6" value="4" inputmode="numeric"></label>
+        <label><span data-i18n="f_type">Allotjament</span><select name="type"><option value="pitch" data-i18n="t_pitch">Parcel·la</option><option value="mh" data-i18n="t_mh">Mòbil-home</option></select></label>
+        <label class="calc__check"><input type="checkbox" name="car"><span data-i18n="p_car">Cotxe addicional</span></label>
+      </form>
+    </div>
+    <div class="calc__out" aria-live="polite">
+      <p class="calc__label" data-i18n="p_total">Total estimat</p>
+      <p class="calc__total figure" id="total"></p>
+      <p class="calc__detail" id="detail"></p>
+      <form class="save" id="save" novalidate>
+        <h3 data-i18n="save_h">Guardeu-vos aquestes dates</h3>
+        <p data-i18n="save_p">Obrim reserves el 12 de març. Us escrivim primer a vosaltres.</p>
+        <label><span data-i18n="save_name">Nom</span><input name="name" autocomplete="name"></label>
+        <label><span data-i18n="save_email">Correu electrònic</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="calc__check"><input type="checkbox" name="consent" required><span data-i18n="save_consent">Accepto que el càmping em contacti sobre aquesta estada.</span></label>
+        <button class="btn btn--primary" type="submit" data-i18n="save_go">Envia les dates</button>
+        <p class="save__msg" id="save-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="route" id="arribar" aria-labelledby="route-h">
+  <div class="container route__grid">
+    <div>
+      <h2 id="route-h" data-i18n="route_h">Com arribar</h2>
+      <p class="lead" data-i18n="route_p">Seguiu la C-65 de Girona a Platja d’Aro fins al quilòmetre 6,5.</p>
+      <div class="route__actions">
+        <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.8275682551463,2.958187479864103" target="_blank" rel="noopener" data-i18n="c_dir">Ruta</a>
+        <a class="btn btn--secondary" href="tel:+34639434557" data-i18n="c_call">Truca</a>
+        <a class="btn btn--secondary" href="mailto:info@campingridaura.com" data-i18n="c_mail">Escriu</a>
+      </div>
+    </div>
+    <ul class="index">
+      <li><span class="figure">4 km</span><span data-icon="directions_bus" data-i18n="r_bus">Parada de bus</span><span class="muted">Santa Cristina d’Aro</span></li>
+      <li><span class="figure">6 km</span><span data-icon="directions_bus" data-i18n="r_bus">Parada de bus</span><span class="muted">Llagostera</span></li>
+      <li><span class="figure">13 km</span><span data-icon="train" data-i18n="r_train">Estació de tren</span><span class="muted">Caldes de Malavella</span></li>
+      <li><span class="figure">25 km</span><span data-icon="airport_shuttle" data-i18n="r_girona">Girona</span><span class="muted" data-i18n="r_airport">Trasllat des de l’aeroport de Girona, a demanda</span></li>
+    </ul>
+  </div>
+  <div class="container">
+    <form class="rp" id="route-plan" novalidate>
+      <div class="rp__panel">
+        <h3 data-i18n="rp_h">Mireu la ruta des d’on sortiu</h3>
+        <label class="rp__field"><span data-i18n="rp_from">Punt de sortida</span>
+          <span class="rp__input"><input name="from" type="text" autocomplete="address-level2" data-i18n-ph="rp_ph" placeholder="Ciutat, adreça o codi postal"><button type="button" class="rp__me" data-icon="my_location" data-i18n="rp_me">La meva ubicació</button></span>
+        </label>
+        <p class="rp__quick-label" data-i18n="rp_quick">O trieu un punt habitual</p>
+        <div class="rp__quick">
+          <button type="button" data-from="Girona-Costa Brava Airport" data-icon="flight" data-i18n="rp_q_gro">Aeroport de Girona</button>
+          <button type="button" data-from="Barcelona-El Prat Airport" data-icon="flight" data-i18n="rp_q_bcn">Aeroport de Barcelona</button>
+          <button type="button" data-from="Girona railway station" data-icon="train" data-i18n="rp_q_gst">Estació de Girona</button>
+          <button type="button" data-from="Barcelona" data-icon="directions_car">Barcelona</button>
+          <button type="button" data-from="La Jonquera" data-icon="directions_car" data-i18n="rp_q_fr">La Jonquera (França)</button>
+        </div>
+        <div class="rp__actions">
+          <button class="btn btn--primary" type="submit" data-icon="route" data-i18n="rp_go">Mostra la ruta</button>
+          <a class="btn btn--secondary rp__open" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.8275682551463,2.958187479864103" target="_blank" rel="noopener" data-i18n="rp_open">Obre a Google Maps</a>
+        </div>
+        <p class="rp__status muted" role="status" aria-live="polite"></p>
+      </div>
+      <div class="rp__map" aria-label="Google Maps">
+        <img src="img/ortho-camping-960.jpg" srcset="img/ortho-camping-960.jpg 960w, img/ortho-camping-1600.jpg 1600w" sizes="(max-width: 52rem) 100vw, 50vw" width="2880" height="987" alt="" class="rp__poster" loading="lazy">
+        <button type="button" class="rp__load btn btn--primary" data-icon="route" data-i18n="rp_show">Carrega el mapa</button>
+        <p class="rp__note" data-i18n="rp_note">El mapa es carrega des de Google Maps quan el demaneu.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="container faq__grid">
+    <h2 id="faq-h" data-i18n="faq_h">Abans de venir</h2>
+    <div>
+      <details><summary data-icon="pets" data-icon-mod="no" data-i18n="q1">Es permet l’entrada de gossos?</summary><p data-i18n="a1">No. No s’hi admeten gossos ni altres animals.</p></details>
+      <details><summary data-icon="electric_bolt" data-i18n="q2">Hi ha electricitat a la parcel·la?</summary><p data-i18n="a2">Sí, inclosa en el preu, amb presa CETAC a totes les parcel·les. A recepció deixem adaptadors CETAC a Schuko amb un dipòsit de 25 €.</p></details>
+      <details><summary data-icon="camping" data-i18n="q3">S’accepta la targeta ACSI?</summary><p data-i18n="a3">Sí, amb una estada mínima de 2 nits.</p></details>
+      <details><summary data-icon="outdoor_grill" data-i18n="q4">Es pot fer barbacoa?</summary><p data-i18n="a4">A la parcel·la, només de gas. A l’entrada hi ha barbacoes comunitàries.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__grid">
+    <div>
+      <p class="foot__name">Camping Ridaura</p>
+      <p data-i18n="foot_line">Entre les Gavarres i la Costa Brava, enmig de la natura.</p>
+    </div>
+    <address>Crta. Girona-Platja d’Aro (C-65), km 6,5<br>17240 Llagostera, Girona<br><a href="tel:+34639434557">+34 639 434 557</a><br><a href="mailto:info@campingridaura.com">info@campingridaura.com</a></address>
+    <p class="muted"><span data-i18n="foot_reg">Registre de turisme</span>: KG-000067<br><span data-i18n="foot_credit">Ortofoto de l’ICGC, CC BY 4.0.</span></p>
+    <p><a href="faq.html" data-faq-link data-faq-link-foot data-i18n="faq_all">Totes les preguntes freqüents</a></p>
+    <p class="muted foot__proto" data-i18n="foot_proto">Prototip de disseny, no és la web oficial.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Accions ràpides" data-i18n-label="dock_label">
+  <a href="tel:+34639434557" data-i18n="c_call">Truca</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.8275682551463,2.958187479864103" target="_blank" rel="noopener" data-i18n="c_dir">Ruta</a>
+  <a class="dock__main" href="#preus" data-cta>Guarda les dates</a>
+</nav>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+<script type="module" src="motion.js"></script>
+<script type="module" src="route.js"></script>
+<script type="module" src="map.js"></script>
+</body>
+</html>

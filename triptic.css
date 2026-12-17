@@ -1,0 +1,51 @@
+/* Tríptic prototype: a tri-fold leaflet in CSS 3D. Tokens from page.css. */
+.tp { min-height: 100svh; background: radial-gradient(ellipse at 50% 30%, var(--color-paper) 0%, var(--color-paper-3) 100%); overflow-x: clip; }
+.tp__bar { display: flex; align-items: center; gap: var(--space-md); height: var(--nav-h); }
+.tp__bar .nav__brand img { height: 44px; width: auto; }
+.tp__tag { margin: 0 auto 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+.tp__main { display: grid; justify-items: center; gap: var(--space-md); padding: var(--space-md) var(--gutter) var(--space-2xl); }
+.tp__stage { width: 100%; height: min(72svh, 720px); display: grid; place-items: center; perspective: 2200px; touch-action: none; cursor: grab; user-select: none; }
+.tp__stage:active { cursor: grabbing; }
+.tri { --pw: min(25vw, 300px, calc(72svh * .45)); --ph: calc(var(--pw) * 2.1); position: relative; width: calc(var(--pw) * 3); height: var(--ph); transform-style: preserve-3d; transform: rotateX(8deg) rotateY(calc(var(--yaw) + var(--fold) * var(--pw-shift, 0deg))) translateX(calc(var(--fold) * var(--pw) * 0)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.tri.is-drag, .tri.is-drag .tri__p { transition: none; }
+.tri__p { position: absolute; top: 0; width: var(--pw); height: var(--ph); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.tri__p--l { left: 0; transform-origin: right center; transform: translateZ(2px) rotateY(calc(clamp(0, (var(--fold) - .5) * 2, 1) * 178deg)); }
+.tri__p--c { left: var(--pw); }
+.tri__p--r { left: calc(var(--pw) * 2); transform-origin: left center; transform: translateZ(1px) rotateY(calc(clamp(0, var(--fold) * 2, 1) * -179deg)); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; background: var(--color-paper); color: var(--color-ink); padding: calc(var(--pw) * .07); display: flex; flex-direction: column; gap: calc(var(--pw) * .045); font-size: calc(var(--pw) * .043); line-height: 1.45; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 6%, transparent); }
+.face--out { transform: rotateY(180deg); }
+.face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 7%, transparent), transparent 12%, transparent 88%, color-mix(in oklab, var(--color-ink) 7%, transparent)); }
+.tri__p--c { filter: drop-shadow(0 30px 40px color-mix(in oklab, var(--color-photo-scrim) 30%, transparent)); }
+.face h2, .face h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; overflow-wrap: break-word; min-width: 0; }
+.face h2 { font-size: 2.4em; }
+.face h3 { font-size: 1.35em; }
+.face p { margin: 0; color: var(--color-ink-2); }
+.face img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; pointer-events: none; }
+.face a { color: var(--color-accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: .3em; }
+.face a:hover { text-decoration: underline; }
+.face a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.face .ico { width: 1em; height: 1em; }
+.face__k { font-size: .85em; color: var(--color-muted); margin: 0; }
+.face--cover { padding: 0; }
+.cover__img { flex: 1; min-height: 0; }
+.cover__img img { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.cover__txt { padding: calc(var(--pw) * .08); display: grid; gap: .5em; }
+.cover__txt img.logo { width: 40%; aspect-ratio: auto; object-fit: contain; }
+.news { list-style: none; margin: 0; padding: 0; display: grid; gap: .6em; }
+.news li { border-top: 1px solid var(--color-rule); padding-top: .5em; }
+.news a { color: var(--color-ink); font-weight: 500; display: block; }
+.news small { display: block; color: var(--color-muted); font-size: .8em; }
+.mk { list-style: none; margin: 0; padding: 0; display: grid; gap: .2em; font-size: .9em; }
+.mk b { font-weight: 700; }
+.place-mini { display: grid; gap: .45em; }
+.tp__ctrl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2xs); }
+.tp__btn { border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: inherit; font-size: var(--text-sm); padding: var(--space-2xs) var(--space-sm); cursor: pointer; transition: border-color .15s ease, transform .1s ease; }
+.tp__btn:hover { border-color: var(--color-ink); }
+.tp__btn:active { transform: scale(.96); }
+.tp__btn[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.tp__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.tp__range { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); margin-left: var(--space-sm); }
+.tp__range input { accent-color: var(--color-accent); width: 140px; }
+.tp__hint { margin: 0; font-size: var(--text-sm); color: var(--color-muted); text-align: center; }
+@media (max-width: 720px) { .tri { --pw: min(30vw, calc(60svh * .45)); } .tp__range { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .tri, .tri__p { transition: none; } }

@@ -1,0 +1,29 @@
+/* Camping Ridaura · motion: branded page transition and first-screen entrance · loads after page.css and uses its tokens only (see page.css for the Hallmark stamp) */
+/* The cover is two fixed layers on body: a pine panel under a paper panel that carries the logo. It exists only under html.js
+   (set in the head before first paint) and leaves by a CSS animation of its own, so the page uncovers even if motion.js never runs.
+   Load: paper sweeps off to the right at 300ms, pine follows 100ms behind, gone by 960ms. Leave (motion.js adds html.is-leaving):
+   pine sweeps in from the left, paper follows, then the next page opens on the same covered frame. Transform only, never blocks input. */
+
+html.js body::before, html.js body::after {
+  content: ""; position: fixed; inset: 0; z-index: calc(var(--z-tooltip) + 10); pointer-events: none;
+  animation: pt-out 560ms var(--ease-in-out) both;
+}
+html.js body::before { background: var(--color-accent); animation-delay: 400ms; }
+html.js body::after { background: var(--color-paper) url("img/logo.png") center / min(220px, 44vw) auto no-repeat; animation-delay: 300ms; }
+
+html.js.is-leaving body::before, html.js.is-leaving body::after { animation: pt-in 440ms var(--ease-in-out) both; }
+html.js.is-leaving body::after { animation-delay: 90ms; }
+
+@keyframes pt-out { from { transform: translateX(0); } to { transform: translateX(101%); } }
+@keyframes pt-in { from { transform: translateX(-101%); } to { transform: translateX(0); } }
+
+/* first screen of the separate pages: rises in as the cover is about 60% gone (700ms), 75ms apart */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-enter] { animation: pt-enter 620ms var(--ease-out) backwards; animation-delay: calc(700ms + var(--enter-i, 0) * 75ms); }
+  [data-enter="1"] { --enter-i: 1; } [data-enter="2"] { --enter-i: 2; } [data-enter="3"] { --enter-i: 3; } [data-enter="4"] { --enter-i: 4; }
+}
+@keyframes pt-enter { from { opacity: 0; transform: translateY(16px); } }
+
+/* reduced motion: no sweep and no cover; links open straight away */
+@media (prefers-reduced-motion: reduce) { html.js body::before, html.js body::after { display: none; } }
+@media print { html.js body::before, html.js body::after { display: none; } }

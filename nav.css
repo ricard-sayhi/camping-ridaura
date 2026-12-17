@@ -1,0 +1,48 @@
+/* Camping Ridaura · nav: link pills, the on-page and other-page groups · loads after page.css and uses its tokens only (see page.css for the Hallmark stamp) */
+/* Two groups: ghost pills scroll to a section of the landing page, outlined pills open another page. A hairline sits between them.
+   Pills never wrap or squeeze: the CTA steps out below 77.5rem and the row becomes the burger menu below 68rem. Measured in all five languages: the row needs at most 1212px with the CTA and 1017px without (Spanish). */
+
+.nav__links { display: flex; align-items: center; gap: var(--space-sm); margin-left: auto; min-width: 0; }
+.nav__group { display: flex; align-items: center; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+.nav__group li { display: flex; }
+.nav__group + .nav__group { padding-left: var(--space-sm); border-left: var(--rule-hair) solid var(--color-rule); }
+
+.nav__links a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid transparent; border-radius: var(--radius-pill);
+  color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+/* one resting state everywhere: a faint ink tint rather than a paper tone, so the pill reads the same over plain paper and over the hero map */
+.nav__group--here a { background: color-mix(in oklab, var(--color-ink) 5%, transparent); }
+.nav__group--pages a { border-color: var(--color-rule); }
+.nav__links a:hover { background: color-mix(in oklab, var(--color-ink) 10%, transparent); border-color: transparent; }
+.nav__group--pages a:hover { border-color: var(--color-muted); }
+.nav__links a:active { transform: scale(.97); }
+.nav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.nav__links a[aria-current="page"] { background: color-mix(in oklab, var(--color-ink) 9%, var(--color-paper)); border-color: color-mix(in oklab, var(--color-ink) 22%, var(--color-paper)); font-weight: 700; text-decoration: none; }
+.nav__links a[aria-current="page"]:hover { background: color-mix(in oklab, var(--color-ink) 13%, var(--color-paper)); }
+
+/* the row keeps its pills whole: the CTA leaves first, then everything folds into the burger */
+@media (max-width: 77.5rem) { .nav__cta { display: none; } }
+
+@media (max-width: 68rem) {
+  .nav__links {
+    position: absolute; top: var(--nav-h); left: 0; right: 0; margin: 0;
+    flex-direction: column; align-items: stretch; gap: var(--space-md);
+    padding: var(--space-lg) var(--gutter) var(--space-xl);
+    background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .nav__links:not(.open) { display: none; }
+  .nav__links.open { animation: nav-drop var(--dur-short) var(--ease-out); }
+  .nav__group { flex-wrap: wrap; gap: var(--space-xs); }
+  .nav__group + .nav__group { padding: var(--space-md) 0 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+  .nav__links a { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-md); }
+  .nav__group--here a { background: var(--color-paper); }
+  .nav__group--here a:hover { background: var(--color-paper-3); }
+  .nav__burger { display: block; order: 3; }
+  .nav__lang, .lang { margin-left: auto; }
+  .nav__cta { display: none; }
+}
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .nav__links a { transition: none; } .nav__links a:active { transform: none; } .nav__links.open { animation: none; } }
